@@ -1,0 +1,130 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+.scene {
+  width: 200px;
+  height: 200px;
+  perspective: 1000px;
+}
+
+.cube {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  transform: rotateX(50deg) rotateY(30deg); 
+}
+
+.face {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid rgba(255,255,255,0.3);
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  font-weight: bold;
+  overflow: hidden;
+}
+
+/* Cards inside the box */
+.cards-container {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  position: absolute;
+  width: 60px;
+  height: 90px;
+  background: linear-gradient(45deg, #ff6b6b, #ffa8a8);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  border: 2px solid rgba(255,255,255,0.5);
+  transform-style: preserve-3d;
+}
+
+/* Position cards inside the box */
+.card:nth-child(1) { transform: translateZ(20px) rotate(5deg); }
+.card:nth-child(2) { transform: translateZ(40px) rotate(-8deg); background: linear-gradient(45deg, #74b9ff, #a29bfe); }
+.card:nth-child(3) { transform: translateZ(60px) rotate(12deg); background: linear-gradient(45deg, #55efc4, #00cec9); }
+.card:nth-child(4) { transform: translateZ(80px) rotate(-15deg); background: linear-gradient(45deg, #ffeaa7, #fdcb6e); }
+
+/* Rectangular prism faces - corrected for proper connections */
+.front, .back {
+  width: 200px;  /* Front/Back width */
+  height: 200px; /* Front/Back height */
+}
+
+.right, .left {
+  width: 300px;  /* Sides: depth of the box */
+  height: 200px; /* Sides: same height as front/back */
+}
+
+.top, .bottom {
+  width: 200px;  /* Top/Bottom: same width as front/back */
+  height: 300px; /* Top/Bottom: same depth as sides */
+}
+
+/* Face positions - FIXED translations for proper connections */
+.front  { 
+  background: rgba(0,120,255,0.85); 
+  transform: translateZ(150px); /* Half of depth (300px/2) */
+  transform-origin: top center;
+  animation: swingFront 3s ease-in-out infinite alternate;
+}
+
+.back   { 
+  background: rgba(12, 123, 66, 0.85);
+  transform: rotateY(180deg) translateZ(150px); /* Half of depth (300px/2) */
+}
+
+.right  { 
+  background: rgba(196, 11, 14, 0.85); 
+  transform: rotateY(90deg) translateZ(-152px);
+}
+
+.left   {
+  background: rgba(220, 235, 6, 0.85);
+  transform: rotateY(-90deg) translateZ(-50px);
+}
+
+.top    { 
+  background: rgba(0,160,0,0.85); 
+  transform: rotateX(90deg) translateZ(150px);
+}
+
+.bottom { 
+  background: rgba(180, 0, 135, 0.85); 
+  transform: rotateX(-90deg) translateZ(51.5px);
+}
+
+/* Front face swinging down from top edge */
+@keyframes swingFront {
+  0% {
+    transform: translateZ(150px) rotateX(0deg);
+  }
+  100% {
+    transform: translateZ(150px) rotateX(120deg);
+  }
+}
